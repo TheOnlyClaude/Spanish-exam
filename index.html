@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanish II study guide</title>
+<meta name="claude:search" content="An interactive Spanish II semester 1 study guide and quiz. Fill in verb charts, conjugation sentences, por vs para, long possessive adjectives and tú/vosotros commands, then check answers against the key; or take randomly generated practice quizzes. Looks like a worksheet with red-pen corrections and highlighter marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--desk:light-dark(#ecebe6,#0e0f12);--paper:light-dark(#fff,#1a1b20);--ink:light-dark(#17181c,#ecebe7);--mut:light-dark(#5a5d65,#a4a6ad);
+--line:light-dark(#d9d8d2,#34363e);--red:light-dark(#cc261b,#ff7466);--hl:light-dark(#ffe94a,#2c2806);--hlink:light-dark(#17181c,#ffe94a);
+--mark:light-dark(#fff27a,#4d4500);--soft:light-dark(#f6f5f1,#22242a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pen{font-family:"Gochi Hand","Comic Sans MS",cursive;color:var(--red)}
+header{background:var(--hl);color:var(--hlink);padding:20px max(4vw,16px) 0}
+.hd{max-width:900px;margin:0 auto}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{margin:0 0 16px;font-size:17px}
+.sub .pen{font-size:21px}
+nav.tabs{display:flex;gap:6px}
+nav.tabs a{padding:11px 18px;border-radius:12px 12px 0 0;text-decoration:none;color:inherit;font-weight:600;min-height:44px}
+nav.tabs a[aria-current=page]{background:var(--desk);color:var(--ink)}
+main{max-width:900px;margin:0 auto;padding:18px max(2vw,10px) 120px}
+.bar{z-index:5;background:var(--desk);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.prog{flex:1 1 220px}
+.prog small{display:block;color:var(--mut);font-size:14px}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.tog{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--red)}
+.links{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.links a{flex:none;padding:6px 12px;border-radius:20px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:clamp(18px,4vw,48px);box-shadow:0 2px 0 var(--line);margin-bottom:22px}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.1;margin:0 0 4px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h3{font-size:18px;margin:26px 0 2px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.part{margin:22px 0 8px;padding-top:4px}
+.ins{margin:6px 0 10px}
+.ct{border:1.5px solid var(--ink);margin:6px 0 10px;max-width:640px}
+.ct .th{text-align:center;border-bottom:1.5px solid var(--ink);padding:6px;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cell{border:1px solid var(--line);padding:4px 10px 6px;position:relative}
+.cell label{display:block;font-size:13px;color:var(--mut)}
+.it{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;vertical-align:baseline}
+.cell .it{display:flex}
+input.w{border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-family:"Gochi Hand",cursive;font-size:22px;padding:0 4px;height:42px;line-height:1;width:11em;max-width:100%;border-radius:0}
+.cell input.w{width:100%}
+input.w:focus{outline:none;border-bottom-color:var(--red);background:var(--soft)}
+.it.ok input.w{background:linear-gradient(transparent 30%,var(--mark) 30% 88%,transparent 88%)}
+.it.bad input.w{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.it.acc input.w{background:linear-gradient(transparent 60%,var(--mark) 60%)}
+.fx{font-family:"Gochi Hand",cursive;color:var(--red);font-size:21px;line-height:1.2}
+.fx small{font-family:"Public Sans",sans-serif;font-size:13px;color:var(--mut);display:block}
+ol.bl{padding-left:1.6em;margin:6px 0}
+ol.bl li{margin:6px 0 12px;line-height:2.2}
+.ch{display:inline-flex;gap:6px;vertical-align:middle}
+.ch button{min-height:40px;min-width:64px;border:1.5px solid var(--ink);border-radius:20px;background:transparent;font-family:"Gochi Hand",cursive;font-size:20px;padding:0 12px}
+.ch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.it.ok .ch button[aria-pressed=true]{background:var(--mark);color:var(--ink)}
+.it.bad .ch button[aria-pressed=true]{text-decoration:line-through;text-decoration-color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border:1.5px solid var(--ink)}
+.cols>div{padding:10px 14px;border:1px solid var(--line)}
+.cols h4{margin:0 0 6px;text-align:center;font-style:italic;font-weight:400}
+.lr{display:flex;align-items:baseline;gap:6px;margin:4px 0}
+.lr b{width:1.4em;flex:none}
+.lr .it{flex:1}
+.lr input.w{width:100%}
+.pairs{border:1.5px solid var(--ink);padding:10px 14px;max-width:560px}
+.pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:4px 0}
+.pr b{width:1.4em}
+.pr input.w{width:7.5em}
+.steps textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:6px;background:var(--soft);padding:10px;font-family:"Gochi Hand",cursive;font-size:20px}
+.reveal{margin-top:8px;border-left:3px solid var(--red);padding:4px 12px}
+.reveal ol{margin:4px 0;padding-left:1.3em}
+.reveal li{font-family:"Gochi Hand",cursive;color:var(--red);font-size:21px}
+.pa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pa .res{font-size:15px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+/* practice */
+.setup h2{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chips label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:22px;padding:8px 14px;min-height:44px;cursor:pointer;background:var(--paper)}
+.chips label:has(input:checked){border-color:var(--ink);background:var(--mark)}
+.chips input{width:18px;height:18px;accent-color:var(--red)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.tag{display:inline-block;background:var(--mark);color:var(--ink);padding:2px 10px;border-radius:4px;font-size:14px;font-weight:600}
+.qtxt{font-size:clamp(21px,3vw,27px);line-height:1.35;margin:14px 0 18px}
+.gap{display:inline-block;min-width:4em;border-bottom:2px solid var(--ink)}
+.ans{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ans input.w{width:min(100%,16em);font-size:26px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:52px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font-size:17px;display:flex;gap:12px;align-items:center}
+.opts button kbd{font:600 13px "Public Sans",sans-serif;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--mut)}
+.opts button.right{background:var(--mark)}
+.opts button.wrong{text-decoration:line-through;text-decoration-color:var(--red);border-color:var(--red)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--soft)}
+.fb .v{font-family:"Gochi Hand",cursive;font-size:28px;line-height:1.1}
+.fb .v.good{color:var(--ink)}
+.fb .v.badv{color:var(--red)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin-top:10px;max-width:440px;font-size:15px}
+.mini span{padding:3px 8px;border:1px solid var(--line)}
+.mini span.me{background:var(--mark);font-weight:600}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1;margin:6px 0}
+.miss{list-style:none;padding:0;margin:14px 0}
+.miss li{border-top:1px solid var(--line);padding:10px 0}
+.miss .you{text-decoration:line-through;text-decoration-color:var(--red)}
+#kb{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:none;gap:4px;background:var(--ink);padding:6px;border-radius:12px;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#kb.on{display:flex}
+#kb button{min-width:40px;min-height:44px;border:0;border-radius:8px;background:var(--paper);font-size:19px;font-weight:600}
+[hidden]{display:none!important}
+@media(min-width:700px){.bar{position:sticky;top:0}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}input.w{font-size:20px}.cell{padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <h1>Spanish II study guide</h1>
+  <p class="sub">Semester 1 · fill it in online, then <span class="pen">check it against the key</span></p>
+  <nav class="tabs">
+   <a href="#guide" id="t-guide">Study guide</a>
+   <a href="#practice" id="t-practice">Practice quiz</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section id="v-guide">
+  <div class="bar">
+   <div class="prog"><span id="g-stat">0 filled in</span><small id="g-score">Press Check on any section to grade it</small><div class="track"><i id="g-track"></i></div></div>
+   <label class="tog"><input type="checkbox" id="strict1" checked> Accents count</label>
+   <button class="btn pri" id="g-checkall">Check everything</button>
+   <button class="btn" id="g-reset">Clear</button>
+  </div>
+  <div class="links" id="g-links"></div>
+  <div id="g-body"></div>
+  <p class="note">A few spots on the printed key don't match standard Spanish. The site uses the standard form and says so beside the answer.</p>
+ </section>
+
+ <section id="v-practice" hidden>
+  <div class="sheet setup" id="p-setup">
+   <h2>Build a practice quiz</h2>
+   <p class="ins">New questions every time, built from the same grammar as the study guide, with new verbs and sentences. Pick topics:</p>
+   <div class="chips" id="p-topics"></div>
+   <p class="ins">How many questions?</p>
+   <div class="chips" id="p-count"></div>
+   <label class="tog"><input type="checkbox" id="strict2" checked> Accents count (missing accents are marked wrong)</label>
+   <div class="pa"><button class="btn pri" id="p-start">Start quiz</button><span class="res" id="p-warn"></span></div>
+  </div>
+  <div class="sheet" id="p-quiz" hidden>
+   <div class="qhead"><span id="p-pos"></span><span id="p-tally"></span></div>
+   <div class="track"><i id="p-track"></i></div>
+   <div id="p-q"></div>
+   <div class="pa"><button class="btn pri" id="p-act">Check</button><button class="btn" id="p-skip">Skip</button><button class="btn" id="p-quit">End quiz</button></div>
+  </div>
+  <div class="sheet" id="p-done" hidden></div>
+ </section>
+</main>
+
+<div id="kb" aria-label="Accent keys"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>(s||'').toLowerCase().replace(/[¿¡?!.,;:"“”]/g,' ').replace(/\s+/g,' ').trim();
+const bare=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+function grade(input,acc){const n=norm(input);if(!n)return'empty';if(acc.some(a=>norm(a)===n))return'ok';if(acc.some(a=>bare(a)===bare(n)))return'acc';return'bad'}
+const PR=['yo','tú','él/ella/Ud.','nosotros','vosotros','ellos/ellas/Uds.'];
+const GORD=[0,3,1,4,2,5];
+const RP=['me','te','se','nos','os','se'];
+
+/* ---------- state ---------- */
+let S={g:{},sg:{},chk:{},strict:true,topics:null,n:20};
+const KEY='sp2-guide-v1';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(d){
+ if(d&&d.g)S=Object.assign(S,d);
+ else try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+}
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- study guide data (from the answer key) ---------- */
+const C=(h,ans,o={})=>({t:'chart',h,ans,...o});
+const B=(i,items,o={})=>({t:'blanks',i,items,...o});
+const it=(pre,mid,post,a,o={})=>({pre,mid,post,a:[].concat(a),...o});
+const ST=(h,i,steps)=>({t:'steps',h,i,steps});
+
+const G=[
+{id:'present',name:'Present',title:'Regular and irregular present tense',parts:[
+ C('-AR verbs',['o','as','a','amos','áis','an'],{sub:'Regular verbs',i:'Complete the verb chart with the regular -AR, -ER, and -IR present tense endings.'}),
+ C('-ER verbs',['o','es','e','emos','éis','en']),
+ C('-IR verbs',['o','es','e','imos','ís','en']),
+ C('SER = to be',['soy','eres','es','somos','sois','son'],{sub:'Outlaw verbs',i:'Complete the verb chart with the present tense conjugation of the verb SER.'}),
+ C('ESTAR = to be',['estoy','estás','está','estamos','estáis','están'],{i:'Complete the verb chart with the present tense conjugation of the verb ESTAR.'}),
+ C('IR = to go',['voy','vas','va','vamos','vais','van'],{i:'Complete the verb chart with the present tense conjugation of the verb IR.'}),
+ C('DAR = to give',['doy','das','da','damos','dais','dan'],{i:'Complete the verb chart with the present tense conjugation of the verb DAR.'}),
+ C('VER = to see',['veo','ves','ve','vemos','veis','ven'],{i:'Complete the verb chart with the present tense conjugation of the verb VER.'}),
+ B('Conjugate the verb in parentheses to the present tense and to the correct form.',[
+  it('Vosotros','almorzar','a las 12:58.','almorzáis'),
+  it('Yo','comenzar','la tarea.','comienzo'),
+  it('Ustedes','conducir','todos los días.','conducen'),
+  it('','llover; 3rd s','todos los días aquí.','llueve'),
+  it('Yo','jugar','al béisbol.','juego'),
+  it('Juan y Damián','querer','ir a la playa.','quieren'),
+  it('Mía','sentirse','la respuesta.','se siente',{refl:1}),
+  it('Tú','graduarse','mañana.','te gradúas',{refl:1}),
+  it('Juan','oír','la televisión.','oye'),
+  it('Martín y yo','salir','de la escuela tarde.','salimos')])
+]},
+{id:'preterite',name:'Preterite',title:'Preterite tense',parts:[
+ C('-AR verbs',['é','aste','ó','amos','asteis','aron'],{sub:'Regular verbs',i:'Complete the verb chart with the -AR, -ER, and -IR preterite tense endings.'}),
+ C('-ER/-IR verbs',['í','iste','ió','imos','isteis','ieron']),
+ B('Conjugate the verb in parentheses into the preterite tense.',[
+  it('Vosotros','tener','que sacar la basura anoche.','tuvisteis'),
+  it('Ellas no','traer','los libros.','trajeron'),
+  it('Yo no','conducir','a la escuela hoy.','conduje'),
+  it('Tú','pagar','$25 por la comida.','pagaste'),
+  it('Usted','querer','desayunar a las 7:30.','quiso'),
+  it('Las personas','oír','la música.','oyeron'),
+  it('Julián','ir','a la playa ayer.','fue'),
+  it('La clase no','ver','la película.','vio'),
+  it('Yo','practicar','hasta las ocho de la noche.','practiqué'),
+  it('Los maestros no','dar','tarea hoy.','dieron')])
+]},
+{id:'imperfect',name:'Imperfect',title:'Imperfect tense',parts:[
+ C('-AR verbs',['aba','abas','aba','ábamos','abais','aban'],{i:'Complete the verb chart with the -AR and -ER/-IR imperfect tense endings.',notes:{4:'Only nosotros (-ábamos) takes an accent; vosotros is -abais.'}}),
+ C('-ER/-IR verbs',['ía','ías','ía','íamos','íais','ían']),
+ C('SER',['era','eras','era','éramos','erais','eran'],{i:'Complete the following verb charts with the imperfect conjugation of the given verbs.'}),
+ C('IR',['iba','ibas','iba','íbamos','ibais','iban']),
+ C('VER',['veía','veías','veía','veíamos','veíais','veían']),
+ B('Conjugate the verb in parentheses to the imperfect tense and to the correct form.',[
+  it('Yo','ver','Spongebob cada día.','veía'),
+  it('Claudia','pasar','la aspiradora cada sábado.','pasaba'),
+  it('Mi hermano','ser','alérgico a las nueces.','era'),
+  it('Tú','correr','después de la escuela cada día.','corrías'),
+  it('Vosotros','tener','dolor de cabeza.','teníais'),
+  it('Sebastián','ir','a la biblioteca cada sábado.','iba'),
+  it('Jorge y Ramón','quitar','la mesa después de la cena.','quitaban',{note:'Two people (ellos), so -aban. The printed key shows "quitaba".'}),
+  it('Martín y yo','estar','en la escuela a las 7:45.','estábamos'),
+  it('Nosotras','ser','mejores amigas.','éramos'),
+  it('Tú y Elena','asistir','a la universidad de Alabama.','asistíais')])
+]},
+{id:'porpara',name:'Por vs para',title:'Por vs para',parts:[
+ {t:'letters',i:'Complete the chart with the reasons why you would use either por or para.',cols:[
+  {name:'Por',rows:[['A','around',['around']],['T','through',['through']],['T','transportation',['transportation','transport','means']],['R','reason / motive',['reason','motive','cause','because']],['A','after',['after','in search of','to get','pursuit']],['C','cost / rate',['cost','rate','price']],['T','thanks',['thank','gratitude']],['E','exchange',['exchange','trade']],['D','duration',['duration','length of time','how long']]]},
+  {name:'Para',rows:[['P','purpose',['purpose','in order to','goal']],['E','exact date',['exact date','date','deadline','due']],['R','recipient',['recipient','receiver']],['F','future plans',['future','plans']],['E','employment',['employment','employ','job','work']],['C','comparison',['comparison','compar']],['T','toward',['toward','destination','direction']],['O','opinion',['opinion']]]}]},
+ {t:'pp',i:'Decide if the following sentence needs either por or para based on the context.',items:[
+  ['','ir al museo, toma un taxi.','para','purpose'],['','mí, la clase es fácil.','para','opinion'],
+  ['Alguien entró','la ventana y robó todo en la casa.','por','through'],['Compré la blusa','$15.','por','cost / rate'],
+  ['El bebé necesita leche','vivir.','para','purpose'],['El papá de Nora fue','avión.','por','transportation'],
+  ['El regalo es','ti.','para','recipient'],['Ese libro es','Manuel.','para','recipient'],
+  ['Estudiamos','cinco horas.','por','duration'],['Hacemos los planes','el sábado.','para','exact date']]}
+]},
+{id:'poss',name:'Possessives',title:'Long possessive adjectives',parts:[
+ C('Long (stressed) possessive adjectives',['mío','tuyo','suyo','nuestro','vuestro','suyo'],{poss:1,i:'Complete the following chart with the long (stressed) possessive adjectives. Any form (mío, mía, míos, mías) counts.'}),
+ B('Complete the following sentences with the correct translation of the long (stressed) possessive adjectives in parentheses.',[
+  it('Los cargadores','their','','suyos'),it('Las computadoras',"y'all's [informal]",'','vuestras'),
+  it('El canal','their','','suyo'),it('Los celulares',"y'all's [formal]",'','suyos'),
+  it('La conexión inalámbrica','his','','suya'),it('El cibercafé','our','','nuestro'),
+  it('Los blogs','her','','suyos'),it('El control remoto','his','','suyo'),
+  it('Los radios','your [informal]','','tuyos'),it('Las tabletas','mine','','mías')],{possb:1})
+]},
+{id:'commands',name:'Commands',title:'Commands',parts:[
+ ST('Tú affirmative','Write the one and only step for regular verbs in the tú affirmative command.',['Use the él / ella / usted form of the present tense.','If reflexive, attach "te" at the end.']),
+ {t:'pairs',i:'Complete the chart with the infinitive verb of the irregular tú affirmative commands and its conjugation.',rows:[['S','ser','sé'],['I','ir','ve'],['T','tener','ten'],['V','venir','ven'],['H','hacer','haz'],['D','decir','di'],['P','poner','pon'],['S','salir','sal']]},
+ ST('Tú negative','Write the steps for conjugating the negative tú.',['Write "no".','If reflexive, write "te".','Yo form (present).','Drop the -o.','Add the opposite ending: -ar → -es, -er/-ir → -as.']),
+ {t:'pairs',neg:1,i:'Complete the chart with the irregular negative tú infinitives and commands.',rows:[['D','dar','no des'],['I','ir','no vayas'],['S','ser','no seas'],['H','haber','no hayas'],['E','estar','no estés'],['S','saber','no sepas']]},
+ B('Conjugate the following verbs to the tú command form.',[
+  it('Tú affirmative:','contestar','el teléfono.','contesta'),
+  it('Tú negative:','mirar','tu celular.','no mires',{neg:1}),
+  it('Tú affirmative:','cepillarse','los dientes.','cepíllate'),
+  it('Tú affirmative:','ir','a mi oficina.','ve'),
+  it('Tú affirmative:','usar','las instrucciones.','usa'),
+  it('Tú negative:','comerse','tanto chocolate.','no te comas',{neg:1,refl:1}),
+  it('Tú negative:','pedir','más dinero.','no pidas',{neg:1}),
+  it('Tú affirmative:','recibir','a los invitados.','recibe'),
+  it('Tú affirmative:','aprender','las reglas.','aprende'),
+  it('Tú affirmative:','poner','los papeles en la impresora.','pon')]),
+ ST('Vosotros affirmative','Write the two steps to conjugate the vosotros affirmative.',['Take off the "r".','Add "d".','If reflexive, attach "os" (and drop the -d: levantaos).']),
+ ST('Vosotros negative','Write the steps for conjugating the negative vosotros.',['Write "no".','If reflexive, write "os".','Yo form (present).','Drop the -o.','Add the opposite ending: -ar → -éis, -er/-ir → -áis.']),
+ {t:'pairs',neg:1,i:'Complete the chart with the irregular negative vosotros infinitives and commands.',rows:[['D','dar','no deis'],['I','ir','no vayáis'],['S','ser','no seáis'],['H','haber','no hayáis'],['E','estar','no estéis'],['S','saber','no sepáis']]},
+ B('Conjugate the following verbs to the vosotros command form.',[
+  it('Vos. affirmative:','estar','en vuestra casa.','estad'),
+  it('Vos. negative:','servir','la pizza.','no sirváis',{neg:1}),
+  it('Vos. affirmative:','ser','buenas personas.','sed'),
+  it('Vos. affirmative:','abrir','la puerta.','abrid'),
+  it('Vos. affirmative:','recoger','la basura.','recoged'),
+  it('Vos. negative:','irse','muy rápido.','no os vayáis',{neg:1,refl:1}),
+  it('Vos. negative:','pedir','más dinero.','no pidáis',{neg:1}),
+  it('Vos. affirmative:','ponerse','las chamarras.','poneos',{note:'Reflexive vosotros: drop the -d and add -os. The printed key shows "ponos".'}),
+  it('Vos. affirmative:','aprender','las reglas.','aprended'),
+  it('Vos. negative:','sacar','las computadoras.','no saquéis',{neg:1})])
+]}
+];
+
+/* ---------- study guide render ---------- */
+const inp=(k,extra='')=>`<input class="w" id="i-${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" ${extra}value="${esc(S.g[k]||'')}">`;
+function rChart(p,pk){
+ return `<div class="ct"><div class="th">${esc(p.h)}</div><div class="grid">${GORD.map(i=>{const k=pk+'-'+i;return `<div class="cell"><label for="i-${k}">${PR[i]}</label><span class="it" data-k="${k}">${inp(k)}<span class="fx"></span></span></div>`}).join('')}</div></div>`}
+function rBlanks(p,pk){
+ return `<ol class="bl">${p.items.map((x,i)=>{const k=pk+'-'+i;return `<li>${esc(x.pre)} <span class="it" data-k="${k}">${inp(k,`aria-label="${esc((x.pre+' '+x.mid).trim())}" `)}<span class="fx"></span></span> (<i>${esc(x.mid)}</i>) ${esc(x.post)}</li>`}).join('')}</ol>`}
+function rPP(p,pk){
+ return `<ol class="bl">${p.items.map((x,i)=>{const k=pk+'-'+i,v=S.g[k]||'';return `<li>${esc(x[0])} <span class="it" data-k="${k}"><span class="ch">${['por','para'].map(w=>`<button type="button" data-pp="${k}" data-w="${w}" aria-pressed="${v===w}">${w}</button>`).join('')}</span><span class="fx"></span></span> ${esc(x[1])}</li>`}).join('')}</ol>`}
+function rLetters(p,pk){
+ return `<div class="cols">${p.cols.map((c,ci)=>`<div><h4>${c.name}</h4>${c.rows.map((r,ri)=>{const k=`${pk}-${ci}-${ri}`;return `<div class="lr"><b>${r[0]}:</b><span class="it" data-k="${k}">${inp(k,`aria-label="${c.name} ${r[0]}" `)}<span class="fx"></span></span></div>`}).join('')}</div>`).join('')}</div>`}
+function rPairs(p,pk){
+ return `<div class="pairs">${p.rows.map((r,i)=>{const a=`${pk}-${i}-a`,b=`${pk}-${i}-b`;return `<div class="pr"><b>${r[0]}:</b><span class="it" data-k="${a}">${inp(a,`aria-label="${r[0]} infinitive" placeholder="infinitive" `)}<span class="fx"></span></span> = <span class="it" data-k="${b}">${inp(b,`aria-label="${r[0]} command" placeholder="command" `)}<span class="fx"></span></span></div>`}).join('')}</div>`}
+function rSteps(p,pk){
+ const v=S.sg[pk];
+ return `<div class="steps"><textarea id="i-${pk}" data-k="${pk}" aria-label="${esc(p.i)}" placeholder="Write the steps here…">${esc(S.g[pk]||'')}</textarea>
+ <div class="reveal" id="rv-${pk}" ${S.chk[pk]?'':'hidden'}><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <div class="pa"><span class="res">Did yours match?</span><button class="btn sm" data-self="${pk}" data-v="1" aria-pressed="${v===1}">${v===1?'✓ ':''}I had it</button><button class="btn sm" data-self="${pk}" data-v="0" aria-pressed="${v===0}">${v===0?'✓ ':''}Not yet</button></div></div></div>`}
+const R={chart:rChart,blanks:rBlanks,pp:rPP,letters:rLetters,pairs:rPairs,steps:rSteps};
+
+function renderGuide(){
+ $('#g-links').innerHTML=G.map(s=>`<a href="#guide" data-go="s-${s.id}">${s.name}</a>`).join('');
+ $('#g-body').innerHTML=G.map(s=>`<article class="sheet" id="s-${s.id}"><h2>${esc(s.title)}</h2>${s.parts.map((p,pi)=>{const pk=s.id+'-'+pi;
+  return `${p.sub?`<h3>${esc(p.sub)}</h3>`:''}<div class="part" data-pk="${pk}">${p.t==='steps'?`<h3>${esc(p.h)}</h3>`:''}${p.i?`<p class="ins">${esc(p.i)}</p>`:''}${R[p.t](p,pk)}
+  <div class="pa"><button class="btn sm pri" data-check="${pk}">${p.t==='steps'?'Show answer':'Check'}</button>${p.t==='steps'?'':`<button class="btn sm" data-show="${pk}">Show answers</button>`}<span class="res" id="r-${pk}"></span></div></div>`}).join('')}</article>`).join('');
+ for(const pk in S.chk)if(S.chk[pk])checkPart(pk,false);
+ stats();
+}
+const partOf=pk=>{const i=pk.lastIndexOf('-');const s=G.find(x=>x.id===pk.slice(0,i));return s.parts[+pk.slice(i+1)]};
+
+/* per-part grading: returns [{k,v,fix,note}] */
+function gradePart(pk){
+ const p=partOf(pk),out=[],strict=S.strict;
+ const fin=(k,v,fix,note)=>out.push({k,v:(v==='acc'&&!strict)?'acc-ok':v,fix,note});
+ if(p.t==='chart')p.ans.forEach((a,i)=>{const k=pk+'-'+i,g=S.g[k];
+  if(p.poss){const st=a.slice(0,-1),forms=['o','a','os','as'].map(e=>st+e);const w=(norm(g).match(/^[a-záéíóúñü]+/)||[''])[0];fin(k,grade(w,forms),`${a} (${st}a, ${a}s, ${st}as)`,null)}
+  else fin(k,grade(g,[a]),a,p.notes?.[i])});
+ if(p.t==='blanks')p.items.forEach((x,i)=>{const k=pk+'-'+i,g=S.g[k];let v=grade(g,x.a),note=x.note;
+  if(v==='bad'&&x.refl){const wo=x.a.map(a=>a.replace(/\b(me|te|se|nos|os)\b/g,'').replace(/\s+/g,' ').trim());if(grade(g,wo)!=='bad')note='Don\'t forget the reflexive pronoun.'}
+  if(v==='bad'&&x.neg&&grade(g,x.a.map(a=>a.replace(/^no /,'')))!=='bad')note='Negative commands start with "no".';
+  fin(k,v,x.a[0],note)});
+ if(p.t==='pp')p.items.forEach((x,i)=>{const k=pk+'-'+i,g=S.g[k];fin(k,!g?'empty':g===x[2]?'ok':'bad',x[2],'Reason: '+x[3])});
+ if(p.t==='letters')p.cols.forEach((c,ci)=>c.rows.forEach((r,ri)=>{const k=`${pk}-${ci}-${ri}`,g=bare(S.g[k]);
+  const grp=c.rows.filter(z=>z[0]===r[0]);let v='empty';
+  if(g)v=grp.some(z=>z[2].some(s=>g.includes(bare(s))||(g.length>=4&&bare(s).startsWith(g))))?'ok':'bad';
+  fin(k,v,grp.length>1?grp.map(z=>z[1]).join(' or '):r[1],null)}));
+ if(p.t==='pairs')p.rows.forEach((r,i)=>{const a=`${pk}-${i}-a`,b=`${pk}-${i}-b`;const grp=p.rows.filter(z=>z[0]===r[0]);
+  const m=grp.find(z=>bare(z[1])===bare(S.g[a]))||(grp.length===1?r:null);
+  fin(a,grade(S.g[a],grp.map(z=>z[1])),grp.map(z=>z[1]).join(' or '),null);
+  const cmds=m?[m[2]]:grp.map(z=>z[2]);const acc=p.neg?cmds.flatMap(c=>[c,c.replace(/^no /,'')]):cmds;
+  fin(b,grade(S.g[b],acc),m?m[2]:cmds.join(' or '),null)});
+ if(p.t==='steps')out.push({k:pk,v:S.sg[pk]===1?'ok':S.sg[pk]===0?'bad':'empty',self:1});
+ return out;
+}
+function paint(k,v,fix,note,show){
+ const el=document.querySelector(`.it[data-k="${k}"]`);if(!el)return;
+ const fx=el.querySelector('.fx');el.classList.remove('ok','bad','acc');
+ const ok=v==='ok'||v==='acc-ok';
+ if(show){fx.innerHTML=esc(fix)+(note?`<small>${esc(note)}</small>`:'');return}
+ if(v==='empty'){el.classList.add('bad');fx.innerHTML=esc(fix)+(note?`<small>${esc(note)}</small>`:'');return}
+ el.classList.add(ok?(v==='acc-ok'?'acc':'ok'):(v==='acc'?'acc':'bad'));
+ fx.innerHTML=(ok?'✓':'')+(v==='acc'||v==='acc-ok'?` ${esc(fix)}<small>Check the accent${v==='acc-ok'?' (counted, accents are off)':''}.</small>`:'')+(v==='bad'?esc(fix):'')+(note&&!ok?`<small>${esc(note)}</small>`:'');
+}
+function checkPart(pk,manual=true,show=false){
+ const p=partOf(pk);
+ if(p.t==='steps'){S.chk[pk]=1;const rv=$('#rv-'+pk);if(rv)rv.hidden=false;save();stats();return}
+ const res=gradePart(pk);res.forEach(r=>paint(r.k,r.v,r.fix,r.note,show));
+ if(show){$('#r-'+pk).textContent='Answers shown in red';delete S.chk[pk]}
+ else{const n=res.filter(r=>r.v==='ok'||r.v==='acc-ok').length;$('#r-'+pk).textContent=`${n} of ${res.length} correct`;S.chk[pk]=1}
+ if(manual)save();stats();
+}
+function allItems(){const o=[];G.forEach(s=>s.parts.forEach((p,pi)=>{const pk=s.id+'-'+pi;gradePart(pk).forEach(r=>o.push({...r,pk}))}));return o}
+function stats(){
+ const a=allItems(),filled=a.filter(r=>r.self?S.sg[r.pk]!==undefined:r.v!=='empty').length;
+ $('#g-stat').textContent=`${filled} of ${a.length} filled in`;
+ $('#g-track').style.width=(100*filled/a.length)+'%';
+ const ch=a.filter(r=>S.chk[r.pk]);
+ if(ch.length){const ok=ch.filter(r=>r.v==='ok'||r.v==='acc-ok').length;$('#g-score').textContent=`Checked so far: ${ok} of ${ch.length} correct (${Math.round(100*ok/ch.length)}%)`}
+ else $('#g-score').textContent='Press Check on any section to grade it';
+}
+
+$('#g-body').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.g[k]=e.target.value;
+ const w=e.target.closest('.it');if(w){w.classList.remove('ok','bad','acc');w.querySelector('.fx').textContent=''}
+ save();stats()});
+$('#g-body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.pp){const k=t.dataset.pp;S.g[k]=S.g[k]===t.dataset.w?'':t.dataset.w;
+  t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.g[k]));
+  const w=t.closest('.it');w.classList.remove('ok','bad');w.querySelector('.fx').textContent='';save();stats()}
+ if(t.dataset.check)checkPart(t.dataset.check);
+ if(t.dataset.show)checkPart(t.dataset.show,true,true);
+ if(t.dataset.self){const pk=t.dataset.self;S.sg[pk]=+t.dataset.v;save();
+  t.parentNode.querySelectorAll('[data-self]').forEach(b=>{const on=+b.dataset.v===S.sg[pk];b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'')+(b.dataset.v==='1'?'I had it':'Not yet')});stats()}
+});
+$('#g-links').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})});
+$('#g-checkall').onclick=()=>{G.forEach(s=>s.parts.forEach((p,pi)=>{if(p.t!=='steps')checkPart(s.id+'-'+pi,false)}));save();stats()};
+let armed=0;
+$('#g-reset').onclick=e=>{if(!armed){armed=1;e.target.textContent='Tap again to clear all';setTimeout(()=>{armed=0;e.target.textContent='Clear'},3000);return}
+ armed=0;e.target.textContent='Clear';S.g={};S.sg={};S.chk={};save();renderGuide()};
+
+/* ---------- conjugation engine (practice) ---------- */
+const END={pres:{ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},
+ pret:{ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron']},
+ imp:{ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían']}};
+END.pret.ir=END.pret.er;END.imp.ir=END.imp.er;
+const V=[];const add=(inf,en,c,o={})=>V.push({inf,en,c,refl:/se$/.test(inf),...o});
+const FUI=['fui','fuiste','fue','fuimos','fuisteis','fueron'],IRP=['voy','vas','va','vamos','vais','van'],IRI=['iba','ibas','iba','íbamos','ibais','iban'];
+[['hablar','to talk','con mis amigos'],['estudiar','to study','para el examen'],['trabajar','to work','en la tienda'],['caminar','to walk','al parque'],['comprar','to buy','ropa nueva'],['limpiar','to clean','la casa'],['pasar','to vacuum (pasar la aspiradora)','la aspiradora'],['quitar','to clear','la mesa'],['contestar','to answer','el teléfono'],['mirar','to look at','el celular'],['usar','to use','las instrucciones'],['escuchar','to listen to','música'],['sacar','to take out','la basura'],['practicar','to practice','el piano'],['pagar','to pay','la cuenta'],['llegar','to arrive','a tiempo'],['tocar','to play (an instrument)','la guitarra'],['buscar','to look for','las llaves'],['cocinar','to cook','la cena'],['lavar','to wash','los platos'],
+ ['comer','to eat','la pizza'],['beber','to drink','agua'],['correr','to run','en el parque'],['aprender','to learn','las reglas'],['vender','to sell','el coche'],['barrer','to sweep','el suelo'],
+ ['vivir','to live','en una casa grande'],['escribir','to write','una carta'],['abrir','to open','la puerta'],['recibir','to receive','a los invitados'],['asistir','to attend','a la clase'],['compartir','to share','la comida'],['subir','to go up','las escaleras']].forEach(a=>add(...a));
+add('leer','to read','un libro',{pret:['leí','leíste','leyó','leímos','leísteis','leyeron']});
+add('recoger','to pick up','la basura',{yo:'recojo'});
+add('almorzar','to eat lunch','a las doce',{sc:['o','ue']});
+add('comenzar','to begin','la tarea',{sc:['e','ie']});
+add('empezar','to start','el proyecto',{sc:['e','ie']});
+add('jugar','to play (a sport)','al béisbol',{sc:['u','ue']});
+add('querer','to want','ir a la playa',{sc:['e','ie'],ps:'quis'});
+add('pensar','to think','en el examen',{sc:['e','ie']});
+add('cerrar','to close','la ventana',{sc:['e','ie']});
+add('entender','to understand','la lección',{sc:['e','ie']});
+add('volver','to return','a casa',{sc:['o','ue']});
+add('poder','to be able to','salir temprano',{sc:['o','ue'],ps:'pud'});
+add('dormir','to sleep','ocho horas',{sc:['o','ue']});
+add('pedir','to ask for / order','más dinero',{sc:['e','i']});
+add('servir','to serve','la pizza',{sc:['e','i']});
+add('repetir','to repeat','la pregunta',{sc:['e','i']});
+add('preferir','to prefer','el chocolate',{sc:['e','ie']});
+add('encontrar','to find','las llaves',{sc:['o','ue']});
+add('ser','to be','de Texas',{pres:['soy','eres','es','somos','sois','son'],pret:FUI,imp:['era','eras','era','éramos','erais','eran'],ta:'sé',tn:'seas',vn:'seáis',irr:1});
+add('estar','to be','en la escuela',{pres:['estoy','estás','está','estamos','estáis','están'],ps:'estuv',tn:'estés',vn:'estéis',irr:1});
+add('ir','to go','a la biblioteca',{pres:IRP,pret:FUI,imp:IRI,ta:'ve',tn:'vayas',vn:'vayáis',irr:1});
+add('dar','to give','tarea',{pres:['doy','das','da','damos','dais','dan'],pret:['di','diste','dio','dimos','disteis','dieron'],tn:'des',vn:'deis',irr:1});
+add('ver','to see','la película',{pres:['veo','ves','ve','vemos','veis','ven'],pret:['vi','viste','vio','vimos','visteis','vieron'],imp:['veía','veías','veía','veíamos','veíais','veían'],irr:1});
+add('tener','to have','dolor de cabeza',{sc:['e','ie'],yo:'tengo',ps:'tuv',ta:'ten'});
+add('venir','to come','a la fiesta',{sc:['e','ie'],yo:'vengo',ps:'vin',ta:'ven'});
+add('hacer','to do / make','la tarea',{yo:'hago',ps:'hic',p3:'hizo',ta:'haz'});
+add('poner','to put','los papeles en la mesa',{yo:'pongo',ps:'pus',ta:'pon'});
+add('salir','to leave','de la escuela tarde',{yo:'salgo',ta:'sal'});
+add('traer','to bring','los libros',{yo:'traigo',ps:'traj'});
+add('decir','to say / tell','la verdad',{sc:['e','i'],yo:'digo',ps:'dij',ta:'di'});
+add('oír','to hear','la música',{pres:['oigo','oyes','oye','oímos','oís','oyen'],pret:['oí','oíste','oyó','oímos','oísteis','oyeron']});
+add('conducir','to drive','a la escuela',{yo:'conduzco',ps:'conduj'});
+add('saber','to know (facts)','la respuesta',{yo:'sé',ps:'sup',tn:'sepas',vn:'sepáis'});
+add('conocer','to know (people, places)','la ciudad',{yo:'conozco'});
+add('cepillarse','to brush (one\'s teeth)','los dientes',{ta:'cepíllate'});
+add('levantarse','to get up','temprano',{ta:'levántate'});
+add('ducharse','to shower','por la mañana',{ta:'dúchate'});
+add('acostarse','to go to bed','tarde',{sc:['o','ue'],ta:'acuéstate'});
+add('despertarse','to wake up','a las seis',{sc:['e','ie'],ta:'despiértate'});
+add('vestirse','to get dressed','rápido',{sc:['e','i'],ta:'vístete'});
+add('ponerse','to put on','la chaqueta',{yo:'pongo',ps:'pus',ta:'ponte'});
+add('irse','to leave, go away','de la fiesta',{pres:IRP,pret:FUI,imp:IRI,ta:'vete',tn:'vayas',vn:'vayáis',va:'idos',irr:1});
+add('lavarse','to wash (oneself)','las manos',{ta:'lávate'});
+add('divertirse','to have fun','en la fiesta',{sc:['e','ie'],ta:'diviértete'});
+add('quedarse','to stay','en casa',{ta:'quédate'});
+add('graduarse','to graduate','en mayo',{pres:['gradúo','gradúas','gradúa','graduamos','graduáis','gradúan'],ta:'gradúate'});
+add('sentirse','to feel','bien',{sc:['e','ie'],ta:'siéntete'});
+add('comerse','to eat up','todo el chocolate',{ta:'cómete'});
+
+const base=v=>{const r=v.inf.replace(/se$/,'');return{r,s:r.slice(0,-2),t:bare(r.slice(-2))}};
+const stemCh=(s,sc)=>{const i=s.lastIndexOf(sc[0]);return i<0?s:s.slice(0,i)+sc[1]+s.slice(i+1)};
+const ortho=st=>st.endsWith('c')?st.slice(0,-1)+'qu':st.endsWith('g')?st+'u':st.endsWith('z')?st.slice(0,-1)+'c':st;
+function pres(v){if(v.pres)return v.pres;const{s,t}=base(v);const f=END.pres[t].map((e,i)=>(v.sc&&[0,1,2,5].includes(i)?stemCh(s,v.sc):s)+e);if(v.yo)f[0]=v.yo;return f}
+function pret(v){if(v.pret)return v.pret;const{s,t}=base(v);
+ if(v.ps){const j=v.ps.endsWith('j');return[v.ps+'e',v.ps+'iste',v.p3||v.ps+'o',v.ps+'imos',v.ps+'isteis',v.ps+(j?'eron':'ieron')]}
+ return END.pret[t].map((e,i)=>{let st=s;if(i===0&&t==='ar')st=ortho(s);if(t==='ir'&&v.sc&&(i===2||i===5))st=stemCh(s,v.sc[0]==='o'?['o','u']:['e','i']);return st+e})}
+function imp(v){if(v.imp)return v.imp;const{s,t}=base(v);return END.imp[t].map(e=>s+e)}
+const TF={pres,pret,imp};
+const withP=(v,f,i)=>(v.refl?RP[i]+' ':'')+f;
+function subjStem(v){const{t}=base(v);let st=(v.yo||pres(v)[0]).replace(/o$/,'');if(t==='ar')st=ortho(st);return st}
+const ta=v=>v.ta||pres(v)[2];
+const tn=v=>{const{t}=base(v);return 'no '+(v.refl?'te ':'')+(v.tn||subjStem(v)+(t==='ar'?'es':'as'))};
+function vStem(v){const{s,t}=base(v);if(v.yo||!v.sc)return bare(subjStem(v));let st=t==='ir'?stemCh(s,v.sc[0]==='o'?['o','u']:['e','i']):s;return t==='ar'?ortho(st):st}
+const vn=v=>{const{t}=base(v);return 'no '+(v.refl?'os ':'')+(v.vn||vStem(v)+(t==='ar'?'éis':'áis'))};
+const va=v=>{if(v.va)return v.va;const{r,s,t}=base(v);return v.refl?s+(t==='ar'?'aos':t==='er'?'eos':'íos'):r.slice(0,-1)+'d'};
+
+/* ---------- practice generators ---------- */
+const SUBJ=[['Yo'],['Tú'],['Mi hermana','El profesor','Usted','Carlos','La señora Ruiz'],['Nosotros','Marta y yo','Mis amigos y yo'],['Vosotros','Vosotras','Tú y Elena'],['Ellos','Ustedes','Los estudiantes','Mis padres']];
+const TIME={pres:['todos los días','ahora','los lunes',''],pret:['ayer','anoche','el sábado pasado','la semana pasada'],imp:['cada día','todos los veranos','siempre','cada sábado']};
+const TNAME={pres:'Present',pret:'Preterite',imp:'Imperfect'};
+const mini=(forms,me)=>`<div class="mini">${GORD.map(i=>`<span class="${i===me?'me':''}">${PR[i]}: ${esc(forms[i])}</span>`).join('')}</div>`;
+function qConj(tense){
+ let v=pick(V.filter(x=>!(tense!=='pres'&&x.refl&&Math.random()<.6)));
+ const p=Math.floor(Math.random()*6),subj=pick(SUBJ[p]),f=TF[tense](v),ans=withP(v,f[p],p);
+ const sent=`${subj} <span class="gap"></span> (<i>${esc(v.inf)}</i>) ${esc(v.c)}${TIME[tense].length?' '+esc(pick(TIME[tense])):''}.`.replace(/ \./,'.');
+ return{topic:tense,tag:TNAME[tense],html:sent,kind:'text',acc:[ans],refl:v.refl,
+  exp:`<b>${esc(v.inf)}</b> (${esc(v.en)}) · ${TNAME[tense].toLowerCase()} · ${PR[p]}${v.refl?' · reflexive, so add <b>'+RP[p]+'</b>':''}${mini(f.map((x,i)=>withP(v,x,i)),p)}`}}
+function qCmd(kind){
+ const pool=V.filter(x=>x.inf!=='poder'&&(x.inf!=='ver'||kind!=='ta'));const v=pick(pool),{t}=base(v);
+ const fn={ta,tn,va,vn}[kind],ans=fn(v),lab={ta:'Tú affirmative',tn:'Tú negative',va:'Vosotros affirmative',vn:'Vosotros negative'}[kind];
+ let why='';
+ if(kind==='ta')why=v.refl?`Él/ella/usted form <b>${esc(pres(v)[2])}</b> + te attached, with an accent to keep the stress → <b>${esc(ans)}</b>.`:v.ta?`Irregular tú affirmative (S-I-T-V-H-D-P-S): ${esc(v.inf)} → <b>${esc(ans)}</b>.`:`Use the él/ella/usted present form: <b>${esc(ans)}</b>.`;
+ if(kind==='tn')why=v.tn?`Irregular (D-I-S-H-E-S): ${esc(v.inf)} → <b>${esc(ans)}</b>.`:`no${v.refl?' + te':''} + yo form (<i>${esc(v.yo||pres(v)[0])}</i>) − o + ${t==='ar'?'-es':'-as'} → <b>${esc(ans)}</b>.${t==='ar'&&/[cgz]ar$/.test(base(v).r)?' Spelling change keeps the sound (c→qu, g→gu, z→c).':''}`;
+ if(kind==='va')why=v.va?`Irregular: irse → <b>idos</b>.`:v.refl?`Drop the -r, add -d … reflexive: drop the -d and attach os → <b>${esc(ans)}</b>.`:`Take off the -r, add -d → <b>${esc(ans)}</b>.`;
+ if(kind==='vn')why=v.vn?`Irregular (D-I-S-H-E-S): ${esc(v.inf)} → <b>${esc(ans)}</b>.`:`no${v.refl?' + os':''} + yo-form stem − o + ${t==='ar'?'-éis':'-áis'} → <b>${esc(ans)}</b>.${v.sc&&!v.yo?(t==='ir'?' -IR stem changers use e→i / o→u here.':' The -ar/-er stem change drops out in vosotros.'):''}`;
+ return{topic:kind[0]==='t'?'tu':'vos',tag:lab,html:`${lab}: <span class="gap"></span> (<i>${esc(v.inf)}</i>) ${esc(v.c)}.`,kind:'text',acc:[ans],neg:kind[1]==='n',refl:v.refl,exp:`<b>${esc(v.inf)}</b> (${esc(v.en)}). ${why}`}}
+const PPR={por:['around','through','transportation','reason / motive','after','cost / rate','thanks','exchange','duration'],para:['purpose','exact date','recipient','future plans','employment','comparison','toward','opinion']};
+const PPB=[['Caminamos ___ el parque.','por','around'],['Entraron ___ la puerta de atrás.','por','through'],['Viajaron a México ___ tren.','por','transportation'],['Hablamos ___ teléfono toda la noche.','por','transportation'],['No fui a la escuela ___ la lluvia.','por','reason / motive'],['Me castigaron ___ llegar tarde.','por','reason / motive'],['Voy a la tienda ___ leche.','por','after'],['Pagué veinte dólares ___ los zapatos.','por','cost / rate'],['Manejaba a sesenta millas ___ hora.','por','cost / rate'],['Gracias ___ el regalo.','por','thanks'],['Cambié mi libro ___ un videojuego.','por','exchange'],['Te doy mi chaqueta ___ tu gorra.','por','exchange'],['Estudié ___ tres horas.','por','duration'],['Viví en Madrid ___ dos años.','por','duration'],
+ ['Estudio ___ sacar buenas notas.','para','purpose'],['Necesito dinero ___ comprar un coche.','para','purpose'],['La tarea es ___ el lunes.','para','exact date'],['Necesito el informe ___ el viernes.','para','exact date'],['Estas flores son ___ mi mamá.','para','recipient'],['El pastel es ___ los abuelos.','para','recipient'],['___ el verano que viene, quiero viajar a Perú.','para','future plans'],['Mi papá trabaja ___ una compañía grande.','para','employment'],['Mi hermana trabaja ___ el hospital.','para','employment'],['___ un niño de cinco años, lee muy bien.','para','comparison'],['Salimos ___ Madrid mañana.','para','toward'],['El tren va ___ Barcelona.','para','toward'],['___ mí, el español es más fácil que el inglés.','para','opinion'],['___ nosotros, la película fue aburrida.','para','opinion']];
+const ppHtml=s=>esc(s).replace('___','<span class="gap"></span>');
+function qPP(){const[s,w,r]=pick(PPB);
+ if(Math.random()<.6)return{topic:'porpara',tag:'Por or para?',html:ppHtml(s),kind:'mc',opts:['por','para'],acc:[w],exp:`<b>${w}</b>: ${esc(r)} (${w==='por'?'A-T-T-R-A-C-T-E-D':'P-E-R-F-E-C-T-O'}).`};
+ return{topic:'porpara',tag:`Why ${w}?`,html:esc(s).replace('___',`<b>${w}</b>`)+`<br><span class="note">Which reason explains <b>${w}</b> here?</span>`,kind:'mc',opts:shuffle([r,...shuffle(PPR[w].filter(x=>x!==r)).slice(0,3)]),acc:[r],exp:`${w} = <b>${esc(r)}</b>.`}}
+const NOUNS=[['el libro','m',0],['la casa','f',0],['los zapatos','m',1],['las llaves','f',1],['el perro','m',0],['la mochila','f',0],['los cuadernos','m',1],['las fotos','f',1],['el coche','m',0],['la bicicleta','f',0],['los lápices','m',1],['las camisas','f',1],['el celular','m',0],['la computadora','f',0],['los videojuegos','m',1],['las tabletas','f',1],['el cargador','m',0],['la impresora','f',0]];
+const OWN=[['mine','mío'],['your [informal]','tuyo'],['his','suyo'],['her','suyo'],['your [formal]','suyo'],['our','nuestro'],["y'all's [informal]",'vuestro'],["y'all's [formal]",'suyo'],['their','suyo']];
+function qPoss(){const[n,g,pl]=pick(NOUNS),[o,b]=pick(OWN),ans=b.slice(0,-1)+(g==='m'?'o':'a')+(pl?'s':'');const N=n[0].toUpperCase()+n.slice(1);
+ return{topic:'poss',tag:'Long possessive',html:`${esc(N)} <span class="gap"></span> (<i>${esc(o)}</i>)`,kind:'text',acc:[ans],exp:`${esc(o)} → <b>${b}</b>, then match <i>${esc(n)}</i> (${g==='m'?'masculine':'feminine'} ${pl?'plural':'singular'}) → <b>${ans}</b>.`}}
+function qEnd(){const tense=pick(['pres','pret','imp']),fams=tense==='pres'?['ar','er','ir']:['ar','er'],t=pick(fams),p=Math.floor(Math.random()*6),ans=END[tense][t][p];
+ const lab=t==='ar'?'-AR':tense==='pres'?'-'+t.toUpperCase():'-ER/-IR';
+ const pool=[...new Set(Object.values(END).flatMap(x=>Object.values(x).flat()))].filter(e=>e!==ans);
+ const near=shuffle(pool.filter(e=>END[tense][t].includes(e)||Object.values(END).some(x=>x[t]&&x[t][p]===e)));
+ const opts=shuffle([ans,...[...new Set([...near,...shuffle(pool)])].slice(0,3)]);
+ return{topic:'endings',tag:'Endings',html:`${TNAME[tense]} tense, regular ${lab} verbs: what is the ending for <b>${PR[p]}</b>?`,kind:'mc',opts:opts.map(e=>'-'+e),acc:['-'+ans],exp:`${TNAME[tense]} ${lab}: ${END[tense][t].map((e,i)=>i===p?`<b>-${e}</b>`:'-'+e).join(', ')}`}}
+const RULES=[
+ ['The one step for a regular tú affirmative command is…','Use the él/ella/usted form of the present tense',['Use the yo form, drop the -o, add the opposite ending','Take off the -r and add -d','Use the infinitive as it is'],'Habla, come, escribe look just like the él/ella/usted present.'],
+ ['For a reflexive tú affirmative command, you…','attach te to the end (cepíllate)',['write te before the verb (te cepilla)','attach os to the end (cepillaos)','attach se to the end (cepíllase)'],'Affirmative = attached: cepíllate, levántate.'],
+ ['The first step of a negative tú command is…','write "no"',['find the yo form','drop the -o','add the opposite ending'],'no → (te) → yo form → drop -o → opposite ending.'],
+ ['In a negative tú or vosotros command, the verb is built from…','the yo form of the present tense',['the infinitive','the él/ella/usted form','the preterite yo form'],'That is why it is no tengas, no hagas, no salgas.'],
+ ['Negative tú: after dropping the -o, an -AR verb gets…','-es',['-as','-éis','-áis'],'The opposite ending: -ar → -es (no mires).'],
+ ['Negative tú: after dropping the -o, an -ER or -IR verb gets…','-as',['-es','-áis','-éis'],'-er/-ir → -as (no comas, no pidas).'],
+ ['Negative vosotros: an -AR verb ends in…','-éis',['-áis','-es','-ad'],'no saquéis, no miréis.'],
+ ['Negative vosotros: an -ER or -IR verb ends in…','-áis',['-éis','-as','-ed'],'no pidáis, no sirváis.'],
+ ['The two steps for a vosotros affirmative command are…','take off the -r, add -d',['take off the -r, add -s','use the yo form, add -éis','use the infinitive, add -os'],'estar → estad, abrir → abrid.'],
+ ['For a reflexive vosotros affirmative command, you…','drop the -d and attach os (levantaos)',['keep the -d and attach os (levantados)','write os before the verb (os levantad)','attach te to the end (levantadte)'],'ponerse → poneos, irse → idos (the one exception).'],
+ ['A reflexive negative vosotros command looks like…','no os vayáis',['no te vayáis','no vayáis os','no se vayáis'],'no + os + verb.'],
+ ['Which verbs have irregular tú affirmative commands (S-I-T-V-H-D-P-S)?','ser, ir, tener, venir, hacer, decir, poner, salir',['dar, ir, ser, haber, estar, saber','ser, estar, ir, dar, ver','querer, poder, saber, traer, conducir'],'sé, ve, ten, ven, haz, di, pon, sal.'],
+ ['Which verbs are irregular in negative tú and vosotros commands (D-I-S-H-E-S)?','dar, ir, ser, haber, estar, saber',['ser, ir, tener, venir, hacer, decir, poner, salir','dar, ver, ser, ir','estar, ser, tener, hacer'],'no des, no vayas, no seas, no hayas, no estés, no sepas.'],
+ ['The tú affirmative of hacer is…','haz',['hace','haga','hazte'],'hacer → haz.'],
+ ['The tú affirmative of decir is…','di',['dice','diga','dime'],'decir → di.'],
+ ['The tú affirmative of salir is…','sal',['sale','salga','salid'],'salir → sal.'],
+ ['The tú affirmative of ser is…','sé',['se','es','sea'],'ser → sé (with an accent).'],
+ ['The negative tú command of ir is…','no vayas',['no vas','no ve','no vayáis'],'ir → no vayas.'],
+ ['The negative tú command of estar is…','no estés',['no estas','no esté','no estéis'],'estar → no estés.'],
+ ['The negative vosotros command of saber is…','no sepáis',['no sabéis','no sepas','no sabáis'],'saber → no sepáis.'],
+ ['In the por memory word A-T-T-R-A-C-T-E-D, C stands for…','cost / rate',['comparison','cause','communication'],'Compré la blusa por $15.'],
+ ['In the para memory word P-E-R-F-E-C-T-O, C stands for…','comparison',['cost / rate','cause','communication'],'Para un niño, lee muy bien.'],
+ ['In P-E-R-F-E-C-T-O (para), the first E stands for…','exact date',['exchange','employment','effect'],'La tarea es para el lunes.'],
+ ['In A-T-T-R-A-C-T-E-D (por), E stands for…','exchange',['exact date','employment','effect'],'Cambié mi libro por un videojuego.'],
+ ['Which of these is a reason to use PARA?','recipient',['duration','exchange','thanks'],'El regalo es para ti.'],
+ ['Which of these is a reason to use POR?','transportation',['toward','purpose','opinion'],'Fue por avión.'],
+ ['Which three verbs are the only irregulars in the imperfect?','ser, ir, ver',['ser, estar, ir','tener, hacer, ir','dar, ver, ser'],'era, iba, veía.'],
+ ['In the imperfect, which -AR form takes a written accent?','nosotros (-ábamos)',['vosotros (-ábais)','yo (-ába)','all of them'],'hablábamos — but vosotros is hablabais.'],
+ ['In the -ER/-IR imperfect, which forms carry an accent on the í?','all six (-ía, -ías, -ía, -íamos, -íais, -ían)',['only nosotros','only yo and él','none'],'comía, comías, comía, comíamos, comíais, comían.'],
+ ['Which regular preterite forms take a written accent?','yo and él/ella/usted (-é, -ó, -í, -ió)',['nosotros and vosotros','tú and ellos','none of them'],'hablé, habló, comí, comió.'],
+ ['Why is it "practiqué" in the yo preterite?','-car verbs change c → qu to keep the hard sound',['it is an irregular stem','all -ar verbs add qu','to match nosotros'],'Same idea: pagar → pagué, almorzar → almorcé.'],
+ ['Long (stressed) possessive adjectives agree with…','the thing owned (gender and number)',['the owner','nothing; they never change','the subject of the sentence'],'Las tabletas mías, los radios tuyos.'],
+ ['"Los celulares ___ (y\'all\'s [formal])" uses…','suyos',['vuestros','tuyos','nuestros'],'Ustedes is formal, so it takes suyo(s).'],
+ ['Which long possessive matches "his, her, your (formal), their, y\'all\'s (formal)"?','suyo / suya / suyos / suyas',['tuyo','vuestro','mío'],'One form, many owners: suyo.']];
+function qRule(){const[q,a,w,e]=pick(RULES);return{topic:'rules',tag:'Rules',html:esc(q),kind:'mc',opts:shuffle([a,...w]),acc:[a],exp:esc(e)}}
+const TOPICS=[['pres','Present tense',()=>qConj('pres')],['pret','Preterite',()=>qConj('pret')],['imp','Imperfect',()=>qConj('imp')],['endings','Verb endings',qEnd],['porpara','Por vs para',qPP],['poss','Possessives',qPoss],['tu','Tú commands',()=>qCmd(pick(['ta','tn']))],['vos','Vosotros commands',()=>qCmd(pick(['va','vn']))],['rules','Rules & irregulars',qRule]];
+const COUNTS=[10,20,30,50];
+
+/* ---------- practice UI ---------- */
+let Q=null;
+function renderSetup(){
+ if(!S.topics)S.topics=TOPICS.map(t=>t[0]);
+ $('#p-topics').innerHTML=TOPICS.map(([k,l])=>`<label><input type="checkbox" id="tp-${k}" value="${k}" ${S.topics.includes(k)?'checked':''}>${l}</label>`).join('');
+ $('#p-count').innerHTML=COUNTS.map(n=>`<label><input type="radio" name="cnt" id="ct-${n}" value="${n}" ${S.n===n?'checked':''}>${n}</label>`).join('');
+}
+$('#p-topics').addEventListener('change',()=>{S.topics=$$('#p-topics input:checked').map(i=>i.value);save()});
+$('#p-count').addEventListener('change',e=>{S.n=+e.target.value;save()});
+function build(n,topics){const gens=TOPICS.filter(t=>topics.includes(t[0])),seen=new Set(),out=[];let guard=0;
+ while(out.length<n&&guard++<n*40){const g=gens[out.length%gens.length===0?Math.floor(Math.random()*gens.length):Math.floor(Math.random()*gens.length)][2],q=g();if(seen.has(q.html))continue;seen.add(q.html);out.push(q)}
+ return shuffle(out)}
+function start(list){Q={list,i:0,res:[],done:false};$('#p-setup').hidden=true;$('#p-done').hidden=true;$('#p-quiz').hidden=false;showQ()}
+$('#p-start').onclick=()=>{if(!S.topics.length){$('#p-warn').textContent='Pick at least one topic.';return}$('#p-warn').textContent='';start(build(S.n,S.topics))};
+function showQ(){
+ const q=Q.list[Q.i];Q.ans=null;
+ $('#p-pos').textContent=`Question ${Q.i+1} of ${Q.list.length}`;
+ const ok=Q.res.filter(r=>r.ok).length;$('#p-tally').textContent=`${ok} correct so far`;
+ $('#p-track').style.width=(100*Q.i/Q.list.length)+'%';
+ $('#p-q').innerHTML=`<p style="margin:14px 0 0"><span class="tag">${esc(q.tag)}</span></p><p class="qtxt">${q.html}</p>`+
+  (q.kind==='text'?`<div class="ans"><input class="w" id="p-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="type here"></div>`
+  :`<div class="opts">${q.opts.map((o,i)=>`<button type="button" data-o="${esc(o)}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`)+`<div id="p-fb"></div>`;
+ $('#p-act').textContent='Check';$('#p-act').hidden=q.kind!=='text';$('#p-skip').hidden=false;
+ const i=$('#p-in');if(i)i.focus({preventScroll:true});
+}
+function judge(given){
+ const q=Q.list[Q.i];let v=q.kind==='mc'?(given===q.acc[0]?'ok':'bad'):grade(given,q.acc);let hint='';
+ if(q.kind==='text'&&v==='bad'&&q.refl&&grade(given,q.acc.map(a=>a.replace(/\b(me|te|se|nos|os)\b/g,'').replace(/\s+/g,' ').trim()))!=='bad')hint='Don\'t forget the reflexive pronoun.';
+ if(q.kind==='text'&&v==='bad'&&q.neg&&!/^no\b/.test(norm(given)))hint='Negative commands start with "no".';
+ const ok=v==='ok'||(v==='acc'&&!S.strict);
+ Q.res.push({q,given,ok,v});Q.ans=1;
+ if(q.kind==='mc')$$('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.o===q.acc[0])b.classList.add('right');else if(b.dataset.o===given)b.classList.add('wrong')});
+ else{const i=$('#p-in');i.readOnly=true;i.closest('.ans').classList.add('it',ok?(v==='acc'?'acc':'ok'):'bad')}
+ const word=ok?(v==='acc'?'Right, but check the accent':pick(['¡Correcto!','¡Muy bien!','¡Perfecto!','¡Excelente!'])):v==='acc'?'Almost: the accent is off':v==='empty'?'Skipped':'Not quite';
+ $('#p-fb').innerHTML=`<div class="fb"><div class="v ${ok?'good':'badv'}">${esc(word)}</div>${ok&&v!=='acc'?'':`<div>Answer: <span class="pen" style="font-size:24px">${esc(q.acc[0])}</span></div>`}${hint?`<div class="note">${esc(hint)}</div>`:''}<div class="note" style="margin-top:6px">${q.exp}</div></div>`;
+ $('#p-act').hidden=false;$('#p-act').textContent=Q.i+1<Q.list.length?'Next':'See results';$('#p-skip').hidden=true;$('#p-act').focus({preventScroll:true});
+}
+function act(){if(!Q)return;if(Q.ans){Q.i++;Q.i<Q.list.length?showQ():finish();return}const i=$('#p-in');if(i){if(!norm(i.value)){i.focus();return}judge(i.value)}}
+$('#p-act').onclick=act;
+$('#p-skip').onclick=()=>{if(!Q.ans)judge('')};
+$('#p-quit').onclick=()=>{if(Q.res.length)finish();else{$('#p-quiz').hidden=true;$('#p-setup').hidden=false;Q=null}};
+$('#p-q').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(b&&!Q.ans)judge(b.dataset.o)});
+document.addEventListener('keydown',e=>{if(!Q||$('#p-quiz').hidden||location.hash!=='#practice')return;
+ if(e.key==='Enter'&&(e.target.id==='p-in'||Q.ans)){e.preventDefault();act()}
+ else if(!Q.ans&&/^[1-4]$/.test(e.key)&&e.target.id!=='p-in'){const b=$$('.opts button')[+e.key-1];if(b)judge(b.dataset.o)}});
+function finish(){
+ const ok=Q.res.filter(r=>r.ok).length,n=Q.res.length,miss=Q.res.filter(r=>!r.ok);
+ $('#p-quiz').hidden=true;const d=$('#p-done');d.hidden=false;
+ const by={};Q.res.forEach(r=>{const t=r.q.topic;by[t]=by[t]||[0,0];by[t][1]++;if(r.ok)by[t][0]++});
+ const tn=k=>({pres:'Present tense',pret:'Preterite',imp:'Imperfect'}[k]||(TOPICS.find(t=>t[0]===k)||[0,k])[1]);
+ d.innerHTML=`<h2>Your score</h2><div class="big">${ok}<span style="font-size:.45em;color:var(--mut)"> / ${n}</span></div><p class="pen" style="font-size:26px;margin:0">${Math.round(100*ok/n)}%${ok===n?' ¡Perfecto!':ok/n>=.8?' ¡Muy bien!':' ¡Sigue practicando!'}</p>
+ <div style="margin:16px 0">${Object.entries(by).map(([k,[a,b]])=>`<div style="display:flex;gap:10px;align-items:center;margin:4px 0"><span style="width:150px;flex:none;font-size:15px">${esc(tn(k))}</span><div class="track" style="flex:1;margin:0"><i style="width:${100*a/b}%"></i></div><span style="width:48px;text-align:right;font-size:15px">${a}/${b}</span></div>`).join('')}</div>
+ ${miss.length?`<h3>To review</h3><ul class="miss">${miss.map(r=>`<li><div>${r.q.html.replace('<span class="gap"></span>','<b>___</b>')}</div><div>${r.given?`<span class="you">${esc(r.given)}</span> → `:''}<span class="pen" style="font-size:22px">${esc(r.q.acc[0])}</span></div></li>`).join('')}</ul>`:''}
+ <div class="pa">${miss.length?'<button class="btn pri" id="p-retry">Retry the ones I missed</button>':''}<button class="btn ${miss.length?'':'pri'}" id="p-again">New quiz, same settings</button><button class="btn" id="p-back">Change settings</button></div>`;
+ const mq=miss.map(r=>r.q);
+ if(miss.length)$('#p-retry').onclick=()=>start(shuffle(mq));
+ $('#p-again').onclick=()=>start(build(S.n,S.topics));
+ $('#p-back').onclick=()=>{d.hidden=true;$('#p-setup').hidden=false;Q=null};
+}
+
+/* ---------- accent keys ---------- */
+const kb=$('#kb');kb.innerHTML=['á','é','í','ó','ú','ñ','ü'].map(c=>`<button type="button" data-c="${c}" aria-label="insert ${c}">${c}</button>`).join('');
+let last=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.w,textarea')){last=e.target;kb.classList.add('on')}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input.w,textarea'))kb.classList.remove('on')},150));
+kb.addEventListener('mousedown',e=>e.preventDefault());
+kb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!last||last.readOnly)return;const c=b.dataset.c,s=last.selectionStart??last.value.length,en=last.selectionEnd??s;
+ last.value=last.value.slice(0,s)+c+last.value.slice(en);last.setSelectionRange(s+1,s+1);last.focus();last.dispatchEvent(new Event('input',{bubbles:true}))});
+
+/* ---------- strict toggle + routing ---------- */
+function setStrict(v){S.strict=v;$('#strict1').checked=v;$('#strict2').checked=v;save();for(const pk in S.chk)if(S.chk[pk])checkPart(pk,false);stats()}
+$('#strict1').onchange=e=>setStrict(e.target.checked);$('#strict2').onchange=e=>setStrict(e.target.checked);
+function route(){const p=location.hash==='#practice'?'practice':'guide';
+ $('#v-guide').hidden=p!=='guide';$('#v-practice').hidden=p!=='practice';
+ $('#t-guide').toggleAttribute('aria-current',p==='guide');$('#t-practice').toggleAttribute('aria-current',p==='practice');
+ if(p==='guide')$('#t-guide').setAttribute('aria-current','page');else $('#t-practice').setAttribute('aria-current','page')}
+window.addEventListener('hashchange',route);
+
+function boot(d){load(d);$('#strict1').checked=$('#strict2').checked=S.strict;renderGuide();renderSetup();route()}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+/* test hook */
+window.__sp={V,pres,pret,imp,ta,tn,va,vn,G,gradePart,TOPICS};
+}
+</script>
+</body>
+</html>
